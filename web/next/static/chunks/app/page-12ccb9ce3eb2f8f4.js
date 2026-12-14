@@ -416,10 +416,8 @@
       function L(e) {
         let { delay: t = 0 } = e,
           F = BF().homeDesk,
-          i = j(6.5, t),
-          n = f(b(i, 0, 6)),
-          l = u(b(i, 0.2, 0.9)),
-          a = 1 - m(b(i, 6, 6.5)),
+          i = j(14, t),
+          n = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / 14),
           am = Math.max(0, Math.min(120, -F.img.x, F.img.x + F.img.w - 1920));
         return (0, s.jsxs)(w, {
           w: 1920,
@@ -435,87 +433,37 @@
               style: {
                 position: "absolute",
                 inset: 0,
-                opacity: a,
                 background:
                   "linear-gradient(90deg, rgba(20,20,22,.5) 0%, rgba(20,20,22,.22) 34%, rgba(20,20,22,0) 58%)",
               },
             }),
-            (0, s.jsxs)("div", {
-              style: { position: "absolute", inset: 0, opacity: a },
-              children: [
-                (0, s.jsx)(S, {
-                  x: F.logo.x,
-                  y: F.logo.y,
-                  w: F.logo.w,
-                  style: { opacity: l, transform: "translateY(".concat((1 - l) * 8, "px)") },
-                }),
-                (0, s.jsx)(TX, {
-                  f: F.h,
-                  bold: !0,
-                  children: (0, s.jsx)(v, { text: "NEW IN", t: i, inn: { at: 0.55, dur: 0.75, dist: 26, blur: 5 } }),
-                }),
-                (0, s.jsx)(TX, {
-                  f: F.m,
-                  children: (0, s.jsx)(v, {
-                    text: "KORSOR \xb7 ODENSE \xb7 KOLDING \xb7 BILLUND \xb7 BLOKHUS",
-                    t: i,
-                    inn: { at: 1.15, dur: 0.85, dist: 8, blur: 2 },
-                  }),
-                }),
-              ],
-            }),
+            (0, s.jsx)(S, { x: F.logo.x, y: F.logo.y, w: F.logo.w }),
+            (0, s.jsx)(TX, { f: F.h, bold: !0, children: "NEW IN" }),
+            (0, s.jsx)(TX, { f: F.m, children: "KORSOR \xb7 ODENSE \xb7 KOLDING \xb7 BILLUND \xb7 BLOKHUS" }),
           ],
         });
       }
       function C(e) {
-        let { delay: t = 0 } = e,
-          F = BF().homeMob,
-          i = j(6.5, t),
-          n = f(b(i, 0, 6)),
-          l = 1 - m(b(i, 6, 6.5));
+        let F = BF().homeMob;
         return (0, s.jsxs)(w, {
           w: 720,
           h: 1080,
           bg: "#8a8a8a",
           children: [
-            (0, s.jsx)("div", {
-              style: {
-                position: "absolute",
-                inset: 0,
-                transform: "translateY(".concat(p(24, 0, n), "px) scale(").concat(p(1.06, 1, n), ")"),
-              },
-              children: (0, s.jsx)(FI, { r: F.img, src: "./bd/bg-home-mob-v2.jpg" }),
-            }),
+            (0, s.jsx)(FI, { r: F.img, src: "./bd/bg-home-mob-v2.jpg" }),
             (0, s.jsx)("div", {
               style: {
                 position: "absolute",
                 left: 0,
                 right: 0,
                 bottom: 0,
-                height: 330,
-                opacity: l,
+                height: 430,
                 background: "linear-gradient(to top, rgba(20,20,22,.55), rgba(20,20,22,0))",
               },
             }),
-            (0, s.jsxs)("div", {
-              style: { position: "absolute", inset: 0, opacity: l },
-              children: [
-                (0, s.jsx)(S, { x: F.logo.x, y: F.logo.y, w: F.logo.w, style: { opacity: u(b(i, 0.2, 0.7)) } }),
-                (0, s.jsx)(TX, {
-                  f: F.h,
-                  bold: !0,
-                  children: (0, s.jsx)(v, { text: "NEW IN", t: i, inn: { at: 0.55, dur: 0.7, dist: 16, blur: 4 } }),
-                }),
-                (0, s.jsx)(TX, {
-                  f: F.m,
-                  children: (0, s.jsx)(v, {
-                    text: "KORSOR \xb7 ODENSE \xb7 KOLDING \xb7 BILLUND \xb7 BLOKHUS",
-                    t: i,
-                    inn: { at: 1.1, dur: 0.85, dist: 6, blur: 2 },
-                  }),
-                }),
-              ],
-            }),
+            (0, s.jsx)(S, { x: F.logo.x, y: F.logo.y, w: F.logo.w }),
+            (0, s.jsx)(TX, { f: F.h, bold: !0, children: "NEW IN" }),
+            (0, s.jsx)(TX, { f: F.m, children: "KORSOR \xb7 ODENSE \xb7 KOLDING \xb7 BILLUND \xb7 BLOKHUS" }),
           ],
         });
       }
@@ -560,9 +508,9 @@
               },
               children: [
                 (0, s.jsx)("img", {
-                  src: "./bd/bg-superficie.jpg",
+                  src: "./bd/post-home-pano.jpg",
                   alt: "",
-                  style: { ...k(0, -2), width: 2196, height: 1352 },
+                  style: { ...k(0, 0), width: 2160, height: 1350 },
                 }),
                 (0, s.jsxs)("div", {
                   style: {
@@ -573,9 +521,16 @@
                     height: 1350,
                   },
                   children: [
-                    (0, s.jsx)(l, { y: 0 }),
-                    (0, s.jsx)(l, { y: 1223.1 }),
+
                   ],
+                }),
+                (0, s.jsx)("div", {
+                  style: {
+                    ...k(0, 830),
+                    width: 1080,
+                    height: 520,
+                    background: "linear-gradient(to top, rgba(20,20,22,.6), rgba(20,20,22,0))",
+                  },
                 }),
                 (0, s.jsx)(S, { x: 74, y: 78, w: 538 }),
                 (0, s.jsx)("div", {
@@ -1640,15 +1595,15 @@
                 gap: 1.5,
               },
               children: [
-                "./bd/superficie.jpg",
-                "./bd/kolding.jpg",
-                "./bd/lineup.jpg",
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
+                "./bd/ig-post1.jpg",
+                "./bd/ig-post2.jpg",
+                "./bd/ig-post3.jpg",
+                "./bd/ig-real-1.jpg",
+                "./bd/ig-real-2.jpg",
+                "./bd/ig-real-3.jpg",
+                "./bd/ig-real-4.jpg",
+                "./bd/ig-real-5.jpg",
+                "./bd/ig-real-6.jpg",
               ].map((e, t) =>
                 e
                   ? (0, s.jsx)(
@@ -2273,8 +2228,8 @@
           "Banner Home",
           "",
           "home",
-          "Desktop \xb7 1920 \xd7 740 \xb7 animado",
-          "Mobile \xb7 720 \xd7 1080 \xb7 animado",
+          "Desktop \xb7 1920 \xd7 740 \xb7 paneo en loop",
+          "Mobile \xb7 720 \xd7 1080 \xb7 est\xe1tico",
         ),
         ew = ej(
           4,
