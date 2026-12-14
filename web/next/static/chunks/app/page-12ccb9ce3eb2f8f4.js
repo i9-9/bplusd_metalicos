@@ -408,7 +408,7 @@
         });
       }
       function L(e) {
-        return (0, s.jsx)(SCN, { k: "homeDesk", anim: !0, delay: e.delay });
+        return (0, s.jsx)(SCN, { k: "homeDesk" });
       }
       function C(e) {
         return (0, s.jsx)(SCN, { k: "homeMob" });
@@ -480,11 +480,11 @@
                 }),
                 (0, s.jsx)(S, { x: 74, y: 78, w: 538 }),
                 (0, s.jsx)("div", {
-                  style: { ...k(95, 1012), ...N(191.55, 192, !0) },
+                  style: { ...k(69, 1104), ...N(191.55, 192, !0, { paddingTop: 0 }) },
                   children: "NEW IN",
                 }),
                 (0, s.jsx)("div", {
-                  style: { ...k(105, 1222), ...N(28.03, 43, !1) },
+                  style: { ...k(79, 1253.1), ...N(28, 42, !1, { paddingTop: 0 }) },
                   children:
                     "KORSOR \xb7 ODENSE \xb7 KOLDING \xb7 BILLUND \xb7 BLOKHUS",
                 }),
@@ -2217,7 +2217,7 @@
           "Banner Home",
           "",
           "home",
-          "Desktop \xb7 1920 \xd7 740 \xb7 paneo en loop",
+          "Desktop \xb7 1920 \xd7 740 \xb7 est\xe1tico",
           "Mobile \xb7 720 \xd7 1080 \xb7 est\xe1tico",
         ),
         ew = ej(
