@@ -17,12 +17,7 @@
         a = i(8614);
       let r = [
           { key: "01-portada", num: 1, title: "Portada", bg: "#101010" },
-          {
-            key: "05-motion",
-            num: 2,
-            title: "Editorial en movimiento",
-            bg: "#e9e9e9",
-          },
+          { key: "09-grilla", num: 2, title: "Grilla", bg: "#e9e9e9" },
           { key: "06-home", num: 3, title: "Banner Home", bg: "#e9e9e9" },
           {
             key: "07-destacado",
@@ -36,8 +31,7 @@
             title: "Banner interior",
             bg: "#e9e9e9",
           },
-          { key: "09-grilla", num: 6, title: "Grilla", bg: "#e9e9e9" },
-          { key: "11-cierre", num: 7, title: "Cierre", bg: "#ffffff" },
+          { key: "11-cierre", num: 6, title: "Cierre", bg: "#ffffff" },
         ],
         o = (e) => String(e).padStart(2, "0");
       var d = i(2345);
@@ -414,58 +408,10 @@
         });
       }
       function L(e) {
-        let { delay: t = 0 } = e,
-          F = BF().homeDesk,
-          i = j(14, t),
-          n = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / 14),
-          am = Math.max(0, Math.min(120, -F.img.x, F.img.x + F.img.w - 1920));
-        return (0, s.jsxs)(w, {
-          w: 1920,
-          h: 740,
-          bg: "#8a8a8a",
-          children: [
-            (0, s.jsx)(FI, {
-              r: F.img,
-              src: "./bd/bg-home-desk-v2.jpg",
-              style: { transform: "translateX(".concat(p(am, -am, n), "px)") },
-            }),
-            (0, s.jsx)("div", {
-              style: {
-                position: "absolute",
-                inset: 0,
-                background:
-                  "linear-gradient(90deg, rgba(20,20,22,.5) 0%, rgba(20,20,22,.22) 34%, rgba(20,20,22,0) 58%)",
-              },
-            }),
-            (0, s.jsx)(S, { x: F.logo.x, y: F.logo.y, w: F.logo.w }),
-            (0, s.jsx)(TX, { f: F.h, bold: !0, children: "NEW IN" }),
-            (0, s.jsx)(TX, { f: F.m, children: "KORSOR \xb7 ODENSE \xb7 KOLDING \xb7 BILLUND \xb7 BLOKHUS" }),
-          ],
-        });
+        return (0, s.jsx)(SCN, { k: "homeDesk", anim: !0, delay: e.delay });
       }
       function C(e) {
-        let F = BF().homeMob;
-        return (0, s.jsxs)(w, {
-          w: 720,
-          h: 1080,
-          bg: "#8a8a8a",
-          children: [
-            (0, s.jsx)(FI, { r: F.img, src: "./bd/bg-home-mob-v2.jpg" }),
-            (0, s.jsx)("div", {
-              style: {
-                position: "absolute",
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: 430,
-                background: "linear-gradient(to top, rgba(20,20,22,.55), rgba(20,20,22,0))",
-              },
-            }),
-            (0, s.jsx)(S, { x: F.logo.x, y: F.logo.y, w: F.logo.w }),
-            (0, s.jsx)(TX, { f: F.h, bold: !0, children: "NEW IN" }),
-            (0, s.jsx)(TX, { f: F.m, children: "KORSOR \xb7 ODENSE \xb7 KOLDING \xb7 BILLUND \xb7 BLOKHUS" }),
-          ],
-        });
+        return (0, s.jsx)(SCN, { k: "homeMob" });
       }
       function O(e) {
         let { delay: t = 0 } = e,
@@ -607,34 +553,10 @@
       }
       let F = (e) => {
           let { h: t = 24 } = e;
-          return (0, s.jsxs)("span", {
-            style: {
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 0.12 * t,
-              height: t,
-              fontFamily: c,
-              fontWeight: 700,
-              fontSize: 1.22 * t,
-              letterSpacing: "-0.03em",
-              lineHeight: 1,
-              color: "#000",
-            },
-            children: [
-              (0, s.jsx)("span", {
-                style: {
-                  width: 0.92 * t,
-                  height: 0.92 * t,
-                  borderRadius: "50%",
-                  background: R,
-                  flex: "none",
-                },
-              }),
-              (0, s.jsx)("span", {
-                style: { marginTop: 0.04 * t },
-                children: "B+D",
-              }),
-            ],
+          return (0, s.jsx)("img", {
+            src: "./svg/bd-logo.svg",
+            alt: "B+D",
+            style: { display: "block", height: t, width: (87 / 24) * t, maxWidth: "none" },
           });
         },
         A = {
@@ -1658,10 +1580,77 @@
           });
         },
         TX = (e) => {
-          let { f: f, children: ch, bold: bo } = e;
+          let { f: f, children: ch, bold: bo, o: op = 1 } = e;
           return (0, s.jsx)("div", {
-            style: { ...k(f.x, f.y), ...N(f.fs, f.lh, !!bo, { color: "#f2f2f1", paddingTop: 0 }) },
+            style: { ...k(f.x, f.y), opacity: op, ...N(f.fs, f.lh, !!bo, { color: "#f2f2f1", paddingTop: 0 }) },
             children: ch,
+          });
+        };
+      let IMH = {
+          "79323a9e": "./bd/bg-home-desk-v2.jpg",
+          "61f60e19": "./bd/bg-home-mob-v2.jpg",
+          "59fa3fe0": "./bd/bg-int-desk-v5.jpg",
+          "af5530d1": "./bd/bg-int-mob-v3.jpg",
+        },
+        SCN = (e) => {
+          let { k: ky, anim: an } = e,
+            S0 = (BF().scenes || {})[ky];
+          if (!S0) return null;
+          let i = j(14, e.delay || 0),
+            n = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / 14),
+            to = an ? 1 - m(b(i, 13.1, 13.8)) : 1,
+            lu = an ? u(b(i, 0.2, 0.9)) : 1;
+          return (0, s.jsx)(w, {
+            w: S0.W,
+            h: S0.H,
+            bg: "#8a8a8a",
+            children: S0.layers.map((L, q) => {
+              if ("img" === L.type) {
+                let am = an ? Math.max(0, Math.min(120, -L.x, L.x + L.w - S0.W)) : 0;
+                return (0, s.jsx)(FI, {
+                  r: L,
+                  src: IMH[L.hash] || "",
+                  style: am ? { transform: "translateX(".concat(p(am, -am, n), "px)") } : {},
+                }, q);
+              }
+              if ("grad" === L.type)
+                return (0, s.jsx)("div", {
+                  style: { ...k(L.x, L.y), width: L.w, height: L.h, background: L.css, opacity: L.op },
+                }, q);
+              if ("logo" === L.type)
+                return (0, s.jsx)(S, {
+                  x: L.x,
+                  y: L.y,
+                  w: L.w,
+                  style: an ? { opacity: to * lu, transform: "translateY(".concat((1 - lu) * 8, "px)") } : {},
+                }, q);
+              if ("text" === L.type) {
+                let c0 = L.color || [255, 255, 255, 1],
+                  st = {
+                    ...k(L.x, L.y),
+                    ...N(L.fs, L.lh || 1.2 * L.fs, /Bold/.test(L.style), {
+                      paddingTop: 0,
+                      letterSpacing: "".concat(L.ls, "px"),
+                      color: "rgba(".concat(c0[0], ",", c0[1], ",", c0[2], ",", c0[3], ")"),
+                    }),
+                    opacity: (L.op ?? 1) * to,
+                  };
+                "LEFT" !== L.align && ((st.width = L.w), (st.textAlign = "RIGHT" === L.align ? "right" : "center"));
+                let ch = L.chars;
+                return (0, s.jsx)("div", {
+                  style: st,
+                  children:
+                    an && ("headline" === L.name || "models" === L.name)
+                      ? (0, s.jsx)(v, {
+                          text: ch,
+                          t: i,
+                          inn: "headline" === L.name ? { at: 0.55, dur: 0.75, dist: 26, blur: 5 } : { at: 1.15, dur: 0.85, dist: 8, blur: 2 },
+                        })
+                      : ch,
+                }, q);
+              }
+              return null;
+            }),
           });
         };
       let IB = (e) => {
@@ -1755,7 +1744,7 @@
                         },
                       }),
                       (0, s.jsx)("div", {
-                        style: { ...k(st.label.x, st.label.y), ...N(st.label.fs, st.label.lh, !1) },
+                        style: { ...k(st.label.x, st.label.y), ...N(st.label.fs, st.label.lh, !1, { paddingTop: 0 }) },
                         children: (0, s.jsx)(v, {
                           text: st.name,
                           t: i,
@@ -1774,7 +1763,7 @@
                 style: { opacity: o * u(b(i, 0.3, 0.9)) },
               }),
               (0, s.jsx)("div", {
-                style: { ...k(F.ni.x, F.ni.y), opacity: o, ...N(F.ni.fs, F.ni.lh, !0) },
+                style: { ...k(F.ni.x, F.ni.y), opacity: o, ...N(F.ni.fs, F.ni.lh, !0, { paddingTop: 0 }) },
                 children: (0, s.jsx)(v, { text: "NEW IN", t: i, inn: { at: 2.1, dur: 0.7, dist: 12, blur: 3 } }),
               }),
             ],
@@ -1929,14 +1918,14 @@
               path: "/sol/",
               active: "Sol",
               children: [
-                (0, s.jsx)(IB, { W: 2000, H: 472, src: "./bd/bg-int-desk-v5.jpg", k: "intDesk", dir: 90 }),
+                (0, s.jsx)(SCN, { k: "intDesk" }),
                 (0, s.jsx)(Z, {}),
               ],
             }),
           "int-phone": () =>
             (0, s.jsxs)(Y, {
               children: [
-                (0, s.jsx)(IB, { W: 920, H: 504, src: "./bd/bg-int-mob-v3.jpg", k: "intMob", dir: 270 }),
+                (0, s.jsx)(SCN, { k: "intMob" }),
                 (0, s.jsx)(ei, {}),
               ],
             }),
@@ -1961,7 +1950,7 @@
             }),
         },
         ea = (e, t, i) => Math.max(t, Math.min(i, e)),
-        er = "#474747",
+        er = "#000000",
         eo = "#FF221C",
         ed = function (e, t, i, s, n) {
           var l, a, r, o, d, c, h;
@@ -1976,7 +1965,7 @@
             s,
             f: null !== (a = p.f) && void 0 !== a ? a : "R",
             c: null !== (r = p.c) && void 0 !== r ? r : er,
-            o: null !== (o = p.o) && void 0 !== o ? o : 1,
+            o: (null !== (r = p.c) && void 0 !== r ? r : er) === er ? 1 : null !== (o = p.o) && void 0 !== o ? o : 1,
             ls: null !== (d = p.ls) && void 0 !== d ? d : -3,
             lh: null !== (c = p.lh) && void 0 !== c ? c : 0,
             al: null !== (h = p.al) && void 0 !== h ? h : "L",
@@ -2015,7 +2004,7 @@
           return ed(e, t, i, 168, s, { f: "M", c: n, lh: 100 * l, wrap: !0 });
         },
         ex = (e, t, i) =>
-          ed(t, 52, 0, 24, "".concat(String(e).padStart(2, "0"), " / 07"), {
+          ed(t, 52, 0, 24, "".concat(String(e).padStart(2, "0"), " / 06"), {
             c: i,
             folio: !0,
           }),
@@ -2263,7 +2252,7 @@
             ed(450, 1028, 0, 24, "Galer\xeda \xb7 2 im\xe1genes", { o: 0.7 }),
             ed(930, 1028, 0, 24, "Carrusel \xb7 5 modelos en video", { o: 0.7 }),
             ed(1410, 1028, 0, 24, "Lineup \xb7 motion 1080 \xd7 1350", { o: 0.7 }),
-            ex(6, 1798, er),
+            ex(2, 1798, er),
           ],
           seq: (e) =>
             e.y >= 290 ? ea(Math.floor((e.x - 40) / 470), 0, 3) : null,
@@ -2316,7 +2305,7 @@
             : e.y >= 440
               ? ea(Math.floor((e.x - 40) / 460), 0, 3)
               : null);
-      let eE = { f: "F", c: "#101010", ls: -3 },
+      let eE = { f: "F", c: "#000000", ls: -3 },
         eM = {
           "01-portada": ey,
           "05-motion": eb,
@@ -2827,10 +2816,9 @@
       }
       let eK = r.length,
         eG = [
-          { label: "Motion", from: 1, to: 1 },
+          { label: "Grilla", from: 1, to: 1 },
           { label: "Web", from: 2, to: 4 },
-          { label: "Grilla", from: 5, to: 5 },
-          { label: "Cierre", from: 6, to: 6 },
+          { label: "Cierre", from: 5, to: 5 },
         ];
       function eU() {
         let [e, t] = (0, n.useState)(0),
@@ -3017,7 +3005,7 @@
                     background: v
                       ? "rgba(255,255,255,.14)"
                       : "rgba(71,71,71,.1)",
-                    color: v ? "#fff" : "#474747",
+                    color: v ? "#fff" : "#000000",
                   },
                   role: "status",
                   children: [
